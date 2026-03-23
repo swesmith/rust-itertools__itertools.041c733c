@@ -3235,13 +3235,8 @@ pub trait Itertools: Iterator {
         // to maintain performance compared to previous versions of the crate.
         use alloc::collections::BinaryHeap;
 
-        if k == 0 {
-            self.last();
-            return Vec::new().into_iter();
-        }
-        if k == 1 {
-            return self.min().into_iter().collect_vec().into_iter();
-        }
+    
+    
 
         let mut iter = self.fuse();
         let mut heap: BinaryHeap<_> = iter.by_ref().take(k).collect();
@@ -3251,9 +3246,7 @@ pub trait Itertools: Iterator {
             // Equivalent to heap.push(min(i, heap.pop())) but more efficient.
             // This should be done with a single `.peek_mut().unwrap()` but
             //  `PeekMut` sifts-down unconditionally on Rust 1.46.0 and prior.
-            if *heap.peek().unwrap() > i {
-                *heap.peek_mut().unwrap() = i;
-            }
+        
         });
 
         heap.into_sorted_vec().into_iter()
