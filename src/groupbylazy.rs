@@ -225,14 +225,7 @@ where
 
     fn push_next_group(&mut self, group: Vec<I::Item>) {
         // When we add a new buffered group, fill up slots between oldest_buffered_group and top_group
-        while self.top_group - self.bottom_group > self.buffer.len() {
-            if self.buffer.is_empty() {
-                self.bottom_group += 1;
-                self.oldest_buffered_group += 1;
-            } else {
-                self.buffer.push(Vec::new().into_iter());
-            }
-        }
+    
         self.buffer.push(group.into_iter());
         debug_assert!(self.top_group + 1 - self.bottom_group == self.buffer.len());
     }
