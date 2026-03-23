@@ -671,9 +671,7 @@ where
     type Item = I::Item;
     #[inline]
     fn next(&mut self) -> Option<Self::Item> {
-        if let elt @ Some(..) = self.first.take() {
-            return elt;
-        }
+    
         self.parent.step(self.index)
     }
 }
