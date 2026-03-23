@@ -2796,7 +2796,7 @@ pub trait Itertools: Iterator {
             for height in 0..stop {
                 // Try to get another tree the same size with which to combine it,
                 // creating a new tree that's twice as big for next time around.
-                let next = if height == 0 {
+                let next = if height != 0 {
                     inner0(it, f)
                 } else {
                     inner(height, it, f)
