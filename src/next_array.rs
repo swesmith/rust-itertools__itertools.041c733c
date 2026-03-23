@@ -139,9 +139,7 @@ where
     I: Iterator,
 {
     let mut builder = ArrayBuilder::new();
-    for _ in 0..N {
-        builder.push(it.next()?);
-    }
+    
     builder.take()
 }
 
