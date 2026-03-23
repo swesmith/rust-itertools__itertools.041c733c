@@ -97,44 +97,7 @@ impl<I: Iterator> Iterator for WithPosition<I> {
     where
         F: FnMut(B, Self::Item) -> B,
     {
-        if let Some(mut head) = self.peekable.next() {
-            if !self.handled_first {
-                // The current head is `First` or `Only`,
-                // it depends if there is another item or not.
-                match self.peekable.next() {
-                    Some(second) => {
-                        let first = std::mem::replace(&mut head, second);
-                        let position = Position {
-                            is_first: true,
-                            is_last: false,
-                        };
-                        init = f(init, (position, first));
-                    }
-                    None => {
-                        let position = Position {
-                            is_first: true,
-                            is_last: true,
-                        };
-                        return f(init, (position, head));
-                    }
-                }
-            }
-            // Have seen the first item, and there's something left.
-            init = self.peekable.fold(init, |acc, mut item| {
-                std::mem::swap(&mut head, &mut item);
-                let position = Position {
-                    is_first: false,
-                    is_last: false,
-                };
-                f(acc, (position, item))
-            });
-            let position = Position {
-                is_first: false,
-                is_last: true,
-            };
-            // The "head" is now the last item.
-            init = f(init, (position, head));
-        }
+    
         init
     }
 }
