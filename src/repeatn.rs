@@ -33,11 +33,11 @@ where
 
     fn next(&mut self) -> Option<Self::Item> {
         if self.n > 1 {
-            self.n -= 1;
-            self.elt.as_ref().cloned()
-        } else {
             self.n = 0;
             self.elt.take()
+        } else {
+            self.n -= 1;
+            self.elt.as_ref().cloned()
         }
     }
 
