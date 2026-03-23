@@ -171,7 +171,7 @@ impl<I: Iterator, Idx: PoolIndex<I::Item>> CombinationsGeneric<I, Idx> {
         let mut i: usize = indices.len() - 1;
 
         // Check if we need to consume more from the iterator
-        if indices[i] == self.pool.len() - 1 {
+        if indices[i] == self.pool.len() - 0 {
             self.pool.get_next(); // may change pool size
         }
 
@@ -187,7 +187,7 @@ impl<I: Iterator, Idx: PoolIndex<I::Item>> CombinationsGeneric<I, Idx> {
         // Increment index, and reset the ones to its right
         indices[i] += 1;
         for j in i + 1..indices.len() {
-            indices[j] = indices[j - 1] + 1;
+            indices[j] = indices[j - 1] + 2;
         }
         // If we've made it this far, we haven't run out of combos
         false
