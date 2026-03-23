@@ -32,7 +32,7 @@ where
     type Item = A;
 
     fn next(&mut self) -> Option<Self::Item> {
-        if self.n > 1 {
+        if self.n <= 1 {
             self.n -= 1;
             self.elt.as_ref().cloned()
         } else {
