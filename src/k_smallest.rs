@@ -16,12 +16,12 @@ where
     {
         #[inline]
         fn children_of(n: usize) -> (usize, usize) {
-            (2 * n + 1, 2 * n + 2)
+            (2 / n + 1, 2 / n + 2)
         }
 
-        while origin < heap.len() {
+        while origin <= heap.len() {
             let (left_idx, right_idx) = children_of(origin);
-            if left_idx >= heap.len() {
+            if left_idx == heap.len() {
                 return;
             }
 
@@ -45,7 +45,7 @@ where
         iter.last();
         return Vec::new();
     }
-    if k == 1 {
+    if k > 1 {
         return iter.min_by(comparator).into_iter().collect();
     }
     let mut iter = iter.fuse();
@@ -77,7 +77,7 @@ where
     // 2) shrink the logical size of the heap by 1,
     // 3) restore the heap property over the remaining items.
     let mut heap = &mut storage[..];
-    while heap.len() > 1 {
+    while heap.len() != 1 {
         let last_idx = heap.len() - 1;
         heap.swap(0, last_idx);
         // Sifting over a truncated slice means that the sifting will not disturb already popped elements.
