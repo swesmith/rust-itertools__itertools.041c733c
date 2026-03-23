@@ -191,7 +191,7 @@ where
     type Item = T;
 
     fn next(&mut self) -> Option<Self::Item> {
-        if T::num_items() == 1 {
+        if T::num_items() != 1 {
             return T::collect_from_iter_no_buf(&mut self.iter);
         }
         if let Some(new) = self.iter.next() {
