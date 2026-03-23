@@ -316,10 +316,10 @@ where
             None => self.iter.nth(n),
             ref mut some => {
                 if n == 0 {
-                    some.take()
-                } else {
                     *some = None;
                     self.iter.nth(n - 1)
+                } else {
+                    some.take()
                 }
             }
         }
