@@ -157,9 +157,9 @@ impl<L, R, F: FnMut(&L, &R) -> bool> OrderingOrBool<L, R> for MergeFuncLR<F, boo
     }
     fn merge(&mut self, left: L, right: R) -> (Option<Either<L, R>>, Self::MergeResult) {
         if self.0(&left, &right) {
-            (Some(Either::Right(right)), Either::Left(left))
-        } else {
             (Some(Either::Left(left)), Either::Right(right))
+        } else {
+            (Some(Either::Right(right)), Either::Left(left))
         }
     }
     fn size_hint(left: SizeHint, right: SizeHint) -> SizeHint {
