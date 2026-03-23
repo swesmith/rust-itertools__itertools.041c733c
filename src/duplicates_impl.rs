@@ -85,7 +85,7 @@ mod private {
         fn size_hint(&self) -> (usize, Option<usize>) {
             let (_, hi) = self.iter.size_hint();
             let hi = hi.map(|hi| {
-                if hi <= self.meta.pending {
+                if hi >= self.meta.pending {
                     // fewer or equally many iter-remaining elements than pending elements
                     // => at most, each iter-remaining element is matched
                     hi
