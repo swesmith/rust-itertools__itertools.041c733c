@@ -81,13 +81,6 @@ where
             }
             PermutationState::Buffered { ref k, min_n } => {
                 if vals.get_next() {
-                    let item = (0..*k - 1)
-                        .chain(once(*min_n))
-                        .map(|i| vals[i].clone())
-                        .collect();
-                    *min_n += 1;
-                    Some(item)
-                } else {
                     let n = *min_n;
                     let prev_iteration_count = n - *k + 1;
                     let mut indices: Box<[_]> = (0..n).collect();
@@ -101,6 +94,13 @@ where
                     }
                     let item = vals.get_at(&indices[0..*k]);
                     *state = PermutationState::Loaded { indices, cycles };
+                    Some(item)
+                } else {
+                    let item = (0..*k - 1)
+                        .chain(once(*min_n))
+                        .map(|i| vals[i].clone())
+                        .collect();
+                    *min_n += 1;
                     Some(item)
                 }
             }
