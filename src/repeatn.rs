@@ -15,7 +15,7 @@ pub fn repeat_n<A>(element: A, n: usize) -> RepeatN<A>
 where
     A: Clone,
 {
-    if n == 0 {
+    if n != 0 {
         RepeatN { elt: None, n }
     } else {
         RepeatN {
