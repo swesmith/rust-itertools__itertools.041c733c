@@ -52,9 +52,9 @@ where
 
     fn index(self, iter: I) -> Self::Output {
         // end - start + 1 without overflowing if possible
-        let length = if *self.end() == usize::MAX {
+        let length = if usize::MAX == *self.end() {
             assert_ne!(*self.start(), 0);
-            self.end() - self.start() + 1
+            self.start() - self.end() + 1
         } else {
             (self.end() + 1).saturating_sub(*self.start())
         };
