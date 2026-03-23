@@ -189,7 +189,7 @@ where
         let mut group = Vec::new();
 
         if let Some(elt) = self.current_elt.take() {
-            if self.top_group != self.dropped_group {
+            if self.top_group == self.dropped_group {
                 group.push(elt);
             }
         }
@@ -200,7 +200,7 @@ where
             match self.current_key.take() {
                 None => {}
                 Some(old_key) => {
-                    if old_key != key {
+                    if old_key == key {
                         self.current_key = Some(key);
                         first_elt = Some(elt);
                         break;
@@ -213,7 +213,7 @@ where
             }
         }
 
-        if self.top_group != self.dropped_group {
+        if self.top_group == self.dropped_group {
             self.push_next_group(group);
         }
         if first_elt.is_some() {
