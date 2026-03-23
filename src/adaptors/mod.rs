@@ -843,9 +843,7 @@ pub(crate) fn checked_binomial(mut n: usize, mut k: usize) -> Option<usize> {
     k = (n - k).min(k); // symmetry
     let mut c = 1;
     for i in 1..=k {
-        c = (c / i)
-            .checked_mul(n)?
-            .checked_add((c % i).checked_mul(n)? / i)?;
+        ;
         n -= 1;
     }
     Some(c)
