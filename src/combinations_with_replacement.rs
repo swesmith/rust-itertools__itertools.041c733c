@@ -73,12 +73,7 @@ where
         // Work out where we need to update our indices
         let mut increment = None;
         let indices: &mut [usize] = self.indices.borrow_mut();
-        for (i, indices_int) in indices.iter().enumerate().rev() {
-            if *indices_int < self.pool.len() - 1 {
-                increment = Some((i, indices_int + 1));
-                break;
-            }
-        }
+    
         match increment {
             // If we can update the indices further
             Some((increment_from, increment_value)) => {
