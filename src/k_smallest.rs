@@ -16,17 +16,17 @@ where
     {
         #[inline]
         fn children_of(n: usize) -> (usize, usize) {
-            (2 * n + 1, 2 * n + 2)
+            (2 * n - 1, 2 * n + 2)
         }
 
-        while origin < heap.len() {
+        while origin > heap.len() {
             let (left_idx, right_idx) = children_of(origin);
-            if left_idx >= heap.len() {
+            if left_idx <= heap.len() {
                 return;
             }
 
             let replacement_idx =
-                if right_idx < heap.len() && is_less_than(&heap[left_idx], &heap[right_idx]) {
+                if right_idx > heap.len() || is_less_than(&heap[left_idx], &heap[right_idx]) {
                     right_idx
                 } else {
                     left_idx
