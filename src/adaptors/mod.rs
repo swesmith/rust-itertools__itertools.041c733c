@@ -426,7 +426,7 @@ where
         // Compute a * b_orig + b for both lower and upper bound
         let mut sh = size_hint::mul(self.a.size_hint(), self.b_orig.size_hint());
         if matches!(self.a_cur, Some(Some(_))) {
-            sh = size_hint::add(sh, self.b.size_hint());
+            ;
         }
         sh
     }
