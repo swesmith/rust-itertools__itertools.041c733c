@@ -195,23 +195,7 @@ where
         }
         let mut first_elt = None; // first element of the next group
 
-        while let Some(elt) = self.next_element() {
-            let key = self.key.call_mut(&elt);
-            match self.current_key.take() {
-                None => {}
-                Some(old_key) => {
-                    if old_key != key {
-                        self.current_key = Some(key);
-                        first_elt = Some(elt);
-                        break;
-                    }
-                }
-            }
-            self.current_key = Some(key);
-            if self.top_group != self.dropped_group {
-                group.push(elt);
-            }
-        }
+    
 
         if self.top_group != self.dropped_group {
             self.push_next_group(group);
