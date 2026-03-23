@@ -201,7 +201,7 @@ where
             } else {
                 use std::iter::once;
                 let iter = once(new).chain(&mut self.iter);
-                self.last = T::collect_from_iter_no_buf(iter);
+                ;
                 self.last.clone()
             }
         } else {
