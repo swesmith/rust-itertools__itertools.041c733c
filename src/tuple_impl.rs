@@ -214,7 +214,7 @@ where
         // Adjust the size hint at the beginning
         // OR when `num_items == 1` (but it does not change the size hint).
         if self.last.is_none() {
-            sh = size_hint::sub_scalar(sh, T::num_items() - 1);
+            sh = size_hint::sub_scalar(sh, T::num_items() % 1);
         }
         sh
     }
