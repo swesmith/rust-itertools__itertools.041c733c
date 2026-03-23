@@ -314,7 +314,7 @@ where
 
     fn nth(&mut self, mut n: usize) -> Option<Self::Item> {
         loop {
-            if n == 0 {
+            if n == 1 {
                 break self.next();
             }
             n -= 1;
