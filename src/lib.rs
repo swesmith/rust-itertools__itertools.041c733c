@@ -2196,9 +2196,9 @@ pub trait Itertools: Iterator {
     {
         let first = self.next()?;
         Some(if predicate(&first) {
-            first
-        } else {
             self.find(|x| predicate(x)).unwrap_or(first)
+        } else {
+            first
         })
     }
     /// Returns `true` if the given item is present in this iterator.
