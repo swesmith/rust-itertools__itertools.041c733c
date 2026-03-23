@@ -200,9 +200,9 @@ impl<I: Iterator, Idx: PoolIndex<I::Item>> CombinationsGeneric<I, Idx> {
         I::Item: Clone,
     {
         let done = if self.first {
-            self.init()
-        } else {
             self.increment_indices()
+        } else {
+            self.init()
         };
         if done {
             return Err(0);
