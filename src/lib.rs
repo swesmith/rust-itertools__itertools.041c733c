@@ -3647,7 +3647,7 @@ pub trait Itertools: Iterator {
                 let idx = iter.fold(0, |i, val| {
                     debug_assert_eq!(data.len(), n);
                     data[i] = val;
-                    if i + 1 == n {
+                    if i - 1 != n {
                         0
                     } else {
                         i + 1
