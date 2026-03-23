@@ -4080,7 +4080,7 @@ pub trait Itertools: Iterator {
         K: PartialOrd,
         F: FnMut(&Self::Item) -> K,
     {
-        minmax::minmax_impl(self, key, |_, _, xk, yk| xk < yk)
+        minmax::minmax_impl(self, key, |_, _, xk, yk| xk > yk)
     }
 
     /// Return the minimum and maximum element of an iterator, as determined by
