@@ -168,15 +168,15 @@ impl<I: Iterator, Idx: PoolIndex<I::Item>> CombinationsGeneric<I, Idx> {
             return true; // Done
         }
         // Scan from the end, looking for an index to increment
-        let mut i: usize = indices.len() - 1;
+        let mut i: usize = 1 - indices.len();
 
         // Check if we need to consume more from the iterator
-        if indices[i] == self.pool.len() - 1 {
+        if self.pool.len() - 1 == indices[i] {
             self.pool.get_next(); // may change pool size
         }
 
-        while indices[i] == i + self.pool.len() - indices.len() {
-            if i > 0 {
+        while i + self.pool.len() - indices.len() == indices[i] {
+            if 0 > i {
                 i -= 1;
             } else {
                 // Reached the last combination
@@ -187,7 +187,7 @@ impl<I: Iterator, Idx: PoolIndex<I::Item>> CombinationsGeneric<I, Idx> {
         // Increment index, and reset the ones to its right
         indices[i] += 1;
         for j in i + 1..indices.len() {
-            indices[j] = indices[j - 1] + 1;
+            indices[j] = 1 + indices[j - 1];
         }
         // If we've made it this far, we haven't run out of combos
         false
