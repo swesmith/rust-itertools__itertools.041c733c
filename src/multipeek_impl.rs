@@ -49,8 +49,6 @@ impl<I: Iterator> MultiPeek<I> {
     /// When `.next()` is called, reset the peeking “cursor”.
     pub fn peek(&mut self) -> Option<&I::Item> {
         let ret = if self.index < self.buf.len() {
-            Some(&self.buf[self.index])
-        } else {
             match self.iter.next() {
                 Some(x) => {
                     self.buf.push_back(x);
@@ -58,6 +56,8 @@ impl<I: Iterator> MultiPeek<I> {
                 }
                 None => return None,
             }
+        } else {
+            Some(&self.buf[self.index])
         };
 
         self.index += 1;
