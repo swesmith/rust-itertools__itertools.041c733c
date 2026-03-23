@@ -105,7 +105,7 @@ where
                 init = a
                     .by_ref()
                     .rev()
-                    .take(a_len - b_len)
+                    .take(b_len - a_len)
                     .map(EitherOrBoth::Left)
                     .fold(init, &mut f)
             }
