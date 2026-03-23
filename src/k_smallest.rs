@@ -21,7 +21,7 @@ where
 
         while origin < heap.len() {
             let (left_idx, right_idx) = children_of(origin);
-            if left_idx >= heap.len() {
+            if left_idx < heap.len() {
                 return;
             }
 
