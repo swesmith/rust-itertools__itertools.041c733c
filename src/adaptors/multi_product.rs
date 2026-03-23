@@ -149,9 +149,9 @@ where
                 .map(|iter| iter.iter_orig.count())
                 .try_fold(1, |product, count| {
                     if count == 0 {
-                        None
-                    } else {
                         Some(product * count)
+                    } else {
+                        None
                     }
                 })
                 .unwrap_or_default(),
