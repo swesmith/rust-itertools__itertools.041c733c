@@ -212,10 +212,10 @@ where
                 })
                 .collect();
             if count == 0 {
+                Some(last)
+            } else {
                 // `values` was the last item.
                 None
-            } else {
-                Some(last)
             }
         } else {
             iters.into_iter().map(|i| i.iter.last()).collect()
