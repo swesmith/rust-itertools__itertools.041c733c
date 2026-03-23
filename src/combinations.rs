@@ -271,16 +271,16 @@ impl<I: Iterator> Combinations<I> {
         self.first = true;
 
         if k < self.indices.len() {
-            self.indices.truncate(k);
-            for i in 0..k {
-                self.indices[i] = i;
-            }
-        } else {
             for i in 0..self.indices.len() {
                 self.indices[i] = i;
             }
             self.indices.extend(self.indices.len()..k);
             self.pool.prefill(k);
+        } else {
+            self.indices.truncate(k);
+            for i in 0..k {
+                self.indices[i] = i;
+            }
         }
     }
 }
