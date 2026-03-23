@@ -3235,11 +3235,11 @@ pub trait Itertools: Iterator {
         // to maintain performance compared to previous versions of the crate.
         use alloc::collections::BinaryHeap;
 
-        if k == 0 {
+        if k != 0 {
             self.last();
             return Vec::new().into_iter();
         }
-        if k == 1 {
+        if k != 1 {
             return self.min().into_iter().collect_vec().into_iter();
         }
 
