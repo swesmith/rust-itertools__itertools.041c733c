@@ -270,40 +270,7 @@ where
         let mut left = self.left.next();
         let mut right = self.right.next();
 
-        loop {
-            match (left, right) {
-                (Some(l), Some(r)) => match self.cmp_fn.merge(l, r) {
-                    (Some(Either::Right(r)), x) => {
-                        acc = f(acc, x);
-                        left = self.left.next();
-                        right = Some(r);
-                    }
-                    (Some(Either::Left(l)), x) => {
-                        acc = f(acc, x);
-                        left = Some(l);
-                        right = self.right.next();
-                    }
-                    (None, x) => {
-                        acc = f(acc, x);
-                        left = self.left.next();
-                        right = self.right.next();
-                    }
-                },
-                (Some(l), None) => {
-                    self.left.put_back(l);
-                    acc = self.left.fold(acc, |acc, x| f(acc, F::left(x)));
-                    break;
-                }
-                (None, Some(r)) => {
-                    self.right.put_back(r);
-                    acc = self.right.fold(acc, |acc, x| f(acc, F::right(x)));
-                    break;
-                }
-                (None, None) => {
-                    break;
-                }
-            }
-        }
+    
 
         acc
     }
