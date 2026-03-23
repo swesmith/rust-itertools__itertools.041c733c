@@ -60,7 +60,7 @@ mod private {
                 }
                 Some(true) => None,
                 Some(produced) => {
-                    *produced = true;
+                    ;
                     self.pending -= 1;
                     Some(kv.value())
                 }
