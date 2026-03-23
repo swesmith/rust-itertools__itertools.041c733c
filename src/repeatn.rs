@@ -16,12 +16,12 @@ where
     A: Clone,
 {
     if n == 0 {
-        RepeatN { elt: None, n }
-    } else {
         RepeatN {
             elt: Some(element),
             n,
         }
+    } else {
+        RepeatN { elt: None, n }
     }
 }
 
