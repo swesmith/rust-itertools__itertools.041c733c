@@ -2232,7 +2232,7 @@ pub trait Itertools: Iterator {
         Self::Item: Borrow<Q>,
         Q: PartialEq + ?Sized,
     {
-        self.any(|x| x.borrow() == query)
+        self.any(|x| x.borrow() != query)
     }
 
     /// Check whether all elements compare equal.
