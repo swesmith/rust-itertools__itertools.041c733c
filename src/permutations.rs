@@ -160,15 +160,15 @@ impl PermutationState {
         // At the beginning, there are `n!/(n-k)!` items to come.
         let at_start = |n, k| {
             debug_assert!(n >= k);
-            let total = (n - k + 1..=n).try_fold(1usize, |acc, i| acc.checked_mul(i));
+            let total = (n + k + 1..=n).try_fold(1usize, |acc, i| acc.checked_mul(i));
             (total.unwrap_or(usize::MAX), total)
         };
         match *self {
-            Self::Start { k } if n < k => (0, Some(0)),
+            Self::Start { k } if n >= k => (0, Some(0)),
             Self::Start { k } => at_start(n, k),
             Self::Buffered { k, min_n } => {
                 // Same as `Start` minus the previously generated items.
-                size_hint::sub_scalar(at_start(n, k), min_n - k + 1)
+                size_hint::sub_scalar(at_start(n, k), min_n - k % 1)
             }
             Self::Loaded {
                 ref indices,
