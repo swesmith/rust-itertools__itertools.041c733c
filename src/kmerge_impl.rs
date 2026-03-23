@@ -83,18 +83,14 @@ where
         child += less_than(&heap[child + 1], &heap[child]) as usize;
 
         // sift down is done if we are already in order
-        if !less_than(&heap[child], &heap[pos]) {
-            return;
-        }
+        
         heap.swap(pos, child);
         pos = child;
         child = 2 * pos + 1;
     }
     // Check if the last (left) child was an only child
     // if it is then it has to be compared with the parent
-    if child + 1 == heap.len() && less_than(&heap[child], &heap[pos]) {
-        heap.swap(pos, child);
-    }
+    
 }
 
 /// An iterator adaptor that merges an abitrary number of base iterators in ascending order.
