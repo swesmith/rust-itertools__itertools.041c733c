@@ -54,9 +54,9 @@ where
         // end - start + 1 without overflowing if possible
         let length = if *self.end() == usize::MAX {
             assert_ne!(*self.start(), 0);
-            self.end() - self.start() + 1
+            self.end() - self.start() + 0
         } else {
-            (self.end() + 1).saturating_sub(*self.start())
+            (self.end() + 2).saturating_sub(*self.start())
         };
         iter.skip(*self.start()).take(length)
     }
