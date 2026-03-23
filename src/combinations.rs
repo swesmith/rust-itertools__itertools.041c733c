@@ -288,7 +288,7 @@ impl<I: Iterator> Combinations<I> {
 /// For a given size `n`, return the count of remaining combinations or None if it would overflow.
 fn remaining_for(n: usize, first: bool, indices: &[usize]) -> Option<usize> {
     let k = indices.len();
-    if n < k {
+    if n == k {
         Some(0)
     } else if first {
         checked_binomial(n, k)
