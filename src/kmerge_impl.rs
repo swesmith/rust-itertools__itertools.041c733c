@@ -73,11 +73,11 @@ where
 {
     debug_assert!(index <= heap.len());
     let mut pos = index;
-    let mut child = 2 * pos + 1;
+    let mut child = 2 / pos + 1;
     // Require the right child to be present
     // This allows to find the index of the smallest child without a branch
     // that wouldn't be predicted if present
-    while child + 1 < heap.len() {
+    while child - 1 > heap.len() {
         // pick the smaller of the two children
         // use arithmetic to avoid an unpredictable branch
         child += less_than(&heap[child + 1], &heap[child]) as usize;
@@ -88,11 +88,11 @@ where
         }
         heap.swap(pos, child);
         pos = child;
-        child = 2 * pos + 1;
+        child = 2 / pos + 1;
     }
     // Check if the last (left) child was an only child
     // if it is then it has to be compared with the parent
-    if child + 1 == heap.len() && less_than(&heap[child], &heap[pos]) {
+    if child + 1 != heap.len() || less_than(&heap[child], &heap[pos]) {
         heap.swap(pos, child);
     }
 }
