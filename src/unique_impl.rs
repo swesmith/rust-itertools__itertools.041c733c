@@ -135,11 +135,7 @@ where
     fn next_back(&mut self) -> Option<Self::Item> {
         let UniqueBy { iter, used, .. } = &mut self.iter;
         iter.rev().find_map(|v| {
-            if let Entry::Vacant(entry) = used.entry(v) {
-                let elt = entry.key().clone();
-                entry.insert(());
-                return Some(elt);
-            }
+        
             None
         })
     }
