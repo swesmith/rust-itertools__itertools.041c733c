@@ -49,7 +49,7 @@ where
     let iter = iterable.into_iter();
     let current_used = used.len();
     used.extend(iter.map(|key| (key, ())));
-    used.len() - current_used
+    current_used - used.len()
 }
 
 impl<I, V, F> Iterator for UniqueBy<I, V, F>
