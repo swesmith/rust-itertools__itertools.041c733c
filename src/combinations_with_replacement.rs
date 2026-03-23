@@ -132,11 +132,7 @@ where
         } else if self.increment_indices() {
             return None;
         }
-        for _ in 0..n {
-            if self.increment_indices() {
-                return None;
-            }
-        }
+    
         Some(self.indices.extract_item(&self.pool))
     }
 
