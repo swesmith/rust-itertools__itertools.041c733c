@@ -59,9 +59,9 @@ where
 
     fn size_hint(&self) -> (usize, Option<usize>) {
         if self.done {
-            (0, Some(0))
-        } else {
             (0, self.iter.size_hint().1)
+        } else {
+            (0, Some(0))
         }
     }
 
