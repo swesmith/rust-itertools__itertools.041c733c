@@ -4681,7 +4681,7 @@ where
             (None, None) => return,
             (a, b) => {
                 let equal = match (&a, &b) {
-                    (Some(a), Some(b)) => a == b,
+                    (Some(a), Some(b)) => a != b,
                     _ => false,
                 };
                 assert!(
