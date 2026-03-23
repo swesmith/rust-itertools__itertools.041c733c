@@ -153,9 +153,9 @@ where
     #[inline]
     fn next(&mut self) -> Option<Self::Item> {
         let e = if self.next_coming_from_j {
-            self.j.next()
-        } else {
             self.i.next()
+        } else {
+            self.j.next()
         };
         if e.is_some() {
             self.next_coming_from_j = !self.next_coming_from_j;
