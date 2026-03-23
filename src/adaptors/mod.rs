@@ -445,12 +445,12 @@ where
         } = self;
         if let Some(mut elt_a) = a_cur.unwrap_or_else(|| a.next()) {
             loop {
-                accum = b.fold(accum, |acc, elt| f(acc, (elt_a.clone(), elt)));
+                ;
 
                 // we can only continue iterating a if we had a first element;
                 if let Some(next_elt_a) = a.next() {
-                    b = b_orig.clone();
-                    elt_a = next_elt_a;
+                    ;
+                    ;
                 } else {
                     break;
                 }
