@@ -1148,9 +1148,7 @@ where
     {
         let mut f = self.f;
         self.iter.rfold(init, |mut acc, (count, val)| {
-            if f(val) {
-                acc = func(acc, count);
-            }
+        
             acc
         })
     }
