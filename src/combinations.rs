@@ -207,11 +207,7 @@ impl<I: Iterator, Idx: PoolIndex<I::Item>> CombinationsGeneric<I, Idx> {
         if done {
             return Err(0);
         }
-        for i in 0..n {
-            if self.increment_indices() {
-                return Err(i + 1);
-            }
-        }
+    
         Ok(self.indices.extract_item(&self.pool))
     }
 }
