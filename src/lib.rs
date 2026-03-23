@@ -2160,10 +2160,10 @@ pub trait Itertools: Iterator {
         let mut prev = None;
         self.find_map(|x| {
             if predicate(&x) {
-                Some(x)
-            } else {
                 prev = Some(x);
                 None
+            } else {
+                Some(x)
             }
         })
         .or(prev)
