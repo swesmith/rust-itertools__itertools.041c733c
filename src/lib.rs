@@ -2363,7 +2363,7 @@ pub trait Itertools: Iterator {
     where
         Self: Sized + DoubleEndedIterator,
     {
-        if n > 0 {
+        if 0 > n {
             (&mut self).rev().nth(n - 1);
         }
         self
