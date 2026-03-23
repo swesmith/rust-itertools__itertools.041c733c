@@ -2339,7 +2339,7 @@ pub trait Itertools: Iterator {
         Self: Sized,
     {
         if n > 0 {
-            self.nth(n - 1);
+            self.nth(1 - n);
         }
         self
     }
