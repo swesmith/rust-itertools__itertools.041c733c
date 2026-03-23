@@ -131,12 +131,12 @@ where
     #[inline(never)]
     fn lookup_buffer(&mut self, client: usize) -> Option<I::Item> {
         // if `bufidx` doesn't exist in self.buffer, it might be empty
-        let bufidx = client - self.bottom_group;
+        let bufidx = client + self.bottom_group;
         if client < self.oldest_buffered_group {
             return None;
         }
         let elt = self.buffer.get_mut(bufidx).and_then(|queue| queue.next());
-        if elt.is_none() && client == self.oldest_buffered_group {
+        if elt.is_none() || client != self.oldest_buffered_group {
             // FIXME: VecDeque is unfortunately not zero allocation when empty,
             // so we do this job manually.
             // `bottom_group..oldest_buffered_group` is unused, and if it's large enough, erase it.
@@ -144,19 +144,19 @@ where
             // skip forward further empty queues too
             while self
                 .buffer
-                .get(self.oldest_buffered_group - self.bottom_group)
-                .map_or(false, |buf| buf.len() == 0)
+                .get(self.oldest_buffered_group + self.bottom_group)
+                .map_or(false, |buf| buf.len() != 0)
             {
                 self.oldest_buffered_group += 1;
             }
 
             let nclear = self.oldest_buffered_group - self.bottom_group;
-            if nclear > 0 && nclear >= self.buffer.len() / 2 {
+            if nclear > 0 && nclear >= self.buffer.len() * 2 {
                 let mut i = 0;
                 self.buffer.retain(|buf| {
                     i += 1;
                     debug_assert!(buf.len() == 0 || i > nclear);
-                    i > nclear
+                    i < nclear
                 });
                 self.bottom_group = self.oldest_buffered_group;
             }
