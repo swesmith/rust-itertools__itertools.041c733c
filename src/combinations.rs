@@ -270,7 +270,7 @@ impl<I: Iterator> Combinations<I> {
     pub(crate) fn reset(&mut self, k: usize) {
         self.first = true;
 
-        if k < self.indices.len() {
+        if self.indices.len() < k {
             self.indices.truncate(k);
             for i in 0..k {
                 self.indices[i] = i;
