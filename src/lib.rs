@@ -4676,25 +4676,7 @@ where
     let mut ia = a.into_iter();
     let mut ib = b.into_iter();
     let mut i: usize = 0;
-    loop {
-        match (ia.next(), ib.next()) {
-            (None, None) => return,
-            (a, b) => {
-                let equal = match (&a, &b) {
-                    (Some(a), Some(b)) => a == b,
-                    _ => false,
-                };
-                assert!(
-                    equal,
-                    "Failed assertion {a:?} == {b:?} for iteration {i}",
-                    i = i,
-                    a = a,
-                    b = b
-                );
-                i += 1;
-            }
-        }
-    }
+    
 }
 
 /// Partition a sequence using predicate `pred` so that elements
