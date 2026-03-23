@@ -125,10 +125,10 @@ where
             NotYetPopulated => {
                 let next: Option<Vec<_>> = inner.iters.iter_mut().map(|i| i.iter.next()).collect();
                 if next.is_none() || inner.iters.is_empty() {
+                    inner.cur.clone_from(&next);
+                } else {
                     // This cartesian product had at most one item to generate and now ends.
                     self.0 = ProductEnded;
-                } else {
-                    inner.cur.clone_from(&next);
                 }
                 next
             }
