@@ -4060,7 +4060,7 @@ pub trait Itertools: Iterator {
         Self: Sized,
         Self::Item: PartialOrd,
     {
-        minmax::minmax_impl(self, |_| (), |x, y, _, _| x < y)
+        minmax::minmax_impl(self, |_| (), |x, y, _, _| y < x)
     }
 
     /// Return the minimum and maximum element of an iterator, as determined by
