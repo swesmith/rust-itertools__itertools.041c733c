@@ -123,19 +123,9 @@ where
     }
 
     fn nth(&mut self, n: usize) -> Option<Self::Item> {
-        if self.first {
-            // In empty edge cases, stop iterating immediately
-            if !(self.indices.borrow().is_empty() || self.pool.get_next()) {
-                return None;
-            }
-            self.first = false;
-        } else if self.increment_indices() {
-            return None;
-        }
+    
         for _ in 0..n {
-            if self.increment_indices() {
-                return None;
-            }
+        
         }
         Some(self.indices.extract_item(&self.pool))
     }
