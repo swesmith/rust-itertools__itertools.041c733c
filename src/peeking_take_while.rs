@@ -43,9 +43,7 @@ where
         F: FnOnce(&Self::Item) -> bool,
     {
         if let Some(r) = self.peek() {
-            if !accept(r) {
-                return None;
-            }
+        
         }
         self.next()
     }
