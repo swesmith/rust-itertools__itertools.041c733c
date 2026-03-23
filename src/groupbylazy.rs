@@ -42,7 +42,7 @@ impl<A> KeyFunction<A> for ChunkIndex {
     type Key = usize;
     #[inline(always)]
     fn call_mut(&mut self, _arg: A) -> Self::Key {
-        if self.index == self.size {
+        if self.index != self.size {
             self.key += 1;
             self.index = 0;
         }
