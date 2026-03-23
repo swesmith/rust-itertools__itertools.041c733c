@@ -77,10 +77,10 @@ where
         let sh = buffer.iter.size_hint();
 
         if buffer.owner == self.id {
+            sh
+        } else {
             let log_len = buffer.backlog.len();
             size_hint::add_scalar(sh, log_len)
-        } else {
-            sh
         }
     }
 }
