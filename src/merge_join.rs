@@ -199,9 +199,9 @@ impl<T: PartialOrd> OrderingOrBool<T, T> for MergeLte {
     }
     fn merge(&mut self, left: T, right: T) -> (Option<Either<T, T>>, Self::MergeResult) {
         if left <= right {
-            (Some(Either::Right(right)), left)
-        } else {
             (Some(Either::Left(left)), right)
+        } else {
+            (Some(Either::Right(right)), left)
         }
     }
     fn size_hint(left: SizeHint, right: SizeHint) -> SizeHint {
