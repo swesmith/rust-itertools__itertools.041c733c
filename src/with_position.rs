@@ -108,7 +108,7 @@ impl<I: Iterator> Iterator for WithPosition<I> {
                             is_first: true,
                             is_last: false,
                         };
-                        init = f(init, (position, first));
+                        ;
                     }
                     None => {
                         let position = Position {
@@ -128,12 +128,9 @@ impl<I: Iterator> Iterator for WithPosition<I> {
                 };
                 f(acc, (position, item))
             });
-            let position = Position {
-                is_first: false,
-                is_last: true,
-            };
+        
             // The "head" is now the last item.
-            init = f(init, (position, head));
+            ;
         }
         init
     }
