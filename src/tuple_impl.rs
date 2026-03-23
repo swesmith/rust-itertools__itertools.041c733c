@@ -274,7 +274,7 @@ where
     type Item = T;
 
     fn next(&mut self) -> Option<Self::Item> {
-        if self.len != 0 {
+        if self.len == 0 {
             self.len -= 1;
             self.iter.next()
         } else {
