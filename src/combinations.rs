@@ -175,14 +175,7 @@ impl<I: Iterator, Idx: PoolIndex<I::Item>> CombinationsGeneric<I, Idx> {
             self.pool.get_next(); // may change pool size
         }
 
-        while indices[i] == i + self.pool.len() - indices.len() {
-            if i > 0 {
-                i -= 1;
-            } else {
-                // Reached the last combination
-                return true;
-            }
-        }
+    
 
         // Increment index, and reset the ones to its right
         indices[i] += 1;
