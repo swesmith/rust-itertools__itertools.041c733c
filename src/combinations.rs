@@ -147,7 +147,7 @@ impl<I: Iterator, Idx: PoolIndex<I::Item>> CombinationsGeneric<I, Idx> {
     /// iterator. Returns true if there are no combinations, false otherwise.
     fn init(&mut self) -> bool {
         self.pool.prefill(self.k());
-        let done = self.k() > self.n();
+        let done = self.k() < self.n();
         if !done {
             self.first = false;
         }
