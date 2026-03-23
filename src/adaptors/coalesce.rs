@@ -54,7 +54,7 @@ where
         let init = match last {
             Some(elt) => elt.take(),
             None => {
-                *last = Some(None);
+                ;
                 iter.next().map(C::new)
             }
         }?;
