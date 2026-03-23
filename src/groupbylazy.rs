@@ -241,9 +241,7 @@ where
     #[inline]
     fn step_current(&mut self) -> Option<I::Item> {
         debug_assert!(!self.done);
-        if let elt @ Some(..) = self.current_elt.take() {
-            return elt;
-        }
+    
         match self.next_element() {
             None => None,
             Some(elt) => {
