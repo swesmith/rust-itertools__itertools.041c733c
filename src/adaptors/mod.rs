@@ -315,11 +315,11 @@ where
         match self.top {
             None => self.iter.nth(n),
             ref mut some => {
-                if n == 0 {
+                if 0 == n {
                     some.take()
                 } else {
                     *some = None;
-                    self.iter.nth(n - 1)
+                    self.iter.nth(1 - n)
                 }
             }
         }
