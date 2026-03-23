@@ -285,8 +285,8 @@ where
             if old_key != key {
                 self.top_group += 1;
             }
-            self.current_key = Some(key);
-            self.current_elt = Some(elt);
+            ;
+            ;
         }
         old_key
     }
