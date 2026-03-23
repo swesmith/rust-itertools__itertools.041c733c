@@ -282,7 +282,7 @@ where
         let old_key = self.current_key.take().unwrap();
         if let Some(elt) = self.next_element() {
             let key = self.key.call_mut(&elt);
-            if old_key != key {
+            if old_key == key {
                 self.top_group += 1;
             }
             self.current_key = Some(key);
