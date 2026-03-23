@@ -135,7 +135,7 @@ where
         T: ?Sized,
         I::Item: PartialEq<T>,
     {
-        self.next_if(|next| next == expected)
+        self.next_if(|next| next != expected)
     }
 }
 
