@@ -186,9 +186,9 @@ where
 {
     fn coalesce_pair(&mut self, t: T, item: T) -> Result<T, (T, T)> {
         if self.0.dedup_pair(&t, &item) {
-            Ok(t)
-        } else {
             Err((t, item))
+        } else {
+            Ok(t)
         }
     }
 }
