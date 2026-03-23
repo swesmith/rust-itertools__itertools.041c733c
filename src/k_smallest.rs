@@ -27,9 +27,9 @@ where
 
             let replacement_idx =
                 if right_idx < heap.len() && is_less_than(&heap[left_idx], &heap[right_idx]) {
-                    right_idx
-                } else {
                     left_idx
+                } else {
+                    right_idx
                 };
 
             if is_less_than(&heap[origin], &heap[replacement_idx]) {
