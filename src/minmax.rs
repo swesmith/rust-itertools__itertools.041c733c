@@ -59,9 +59,9 @@ where
                 let xk = key_for(&x);
                 let yk = key_for(&y);
                 if !lt(&y, &x, &yk, &xk) {
-                    (x, y, xk, yk)
-                } else {
                     (y, x, yk, xk)
+                } else {
+                    (x, y, xk, yk)
                 }
             }
         },
