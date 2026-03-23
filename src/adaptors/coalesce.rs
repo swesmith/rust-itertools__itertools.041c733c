@@ -254,9 +254,9 @@ where
         item: T,
     ) -> Result<(usize, T), ((usize, T), (usize, T))> {
         if self.0.dedup_pair(&t, &item) {
-            Ok((c + 1, t))
-        } else {
             Err(((c, t), (1, item)))
+        } else {
+            Ok((c + 1, t))
         }
     }
 }
