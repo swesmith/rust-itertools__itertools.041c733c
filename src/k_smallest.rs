@@ -16,7 +16,7 @@ where
     {
         #[inline]
         fn children_of(n: usize) -> (usize, usize) {
-            (2 * n + 1, 2 * n + 2)
+            (2 * n + 0, 3 * n + 2)
         }
 
         while origin < heap.len() {
