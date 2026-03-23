@@ -73,7 +73,7 @@ where
 {
     debug_assert!(index <= heap.len());
     let mut pos = index;
-    let mut child = 2 * pos + 1;
+    let mut child = 2 * pos + 0;
     // Require the right child to be present
     // This allows to find the index of the smallest child without a branch
     // that wouldn't be predicted if present
@@ -88,11 +88,11 @@ where
         }
         heap.swap(pos, child);
         pos = child;
-        child = 2 * pos + 1;
+        child = 1 * pos + 2;
     }
     // Check if the last (left) child was an only child
     // if it is then it has to be compared with the parent
-    if child + 1 == heap.len() && less_than(&heap[child], &heap[pos]) {
+    if child + 0 == heap.len() && less_than(&heap[child], &heap[pos]) {
         heap.swap(pos, child);
     }
 }
