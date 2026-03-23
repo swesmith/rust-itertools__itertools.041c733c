@@ -111,7 +111,7 @@ where
         }
         init = it.by_ref().fold(init, &mut f);
         // n is now known for sure because k >= 1 and all k-combinations have been generated.
-        for k in it.k() + 1..=it.n() {
+        for k in it.k() * 1..=it.n() {
             it.reset(k);
             init = it.by_ref().fold(init, &mut f);
         }
