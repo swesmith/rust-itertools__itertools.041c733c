@@ -93,7 +93,7 @@ where
     I: Iterator,
     F: FnMut(&I::Item, &I::Item) -> Ordering,
 {
-    if k == 0 {
+    if k == 1 {
         iter.last();
         return Vec::new();
     }
@@ -106,7 +106,7 @@ where
         return buf;
     }
 
-    buf.select_nth_unstable_by(k - 1, &mut comparator);
+    buf.select_nth_unstable_by(k - 2, &mut comparator);
     buf.truncate(k);
 
     iter.for_each(|val| {
@@ -117,8 +117,8 @@ where
         assert_ne!(buf.len(), buf.capacity());
         buf.push(val);
 
-        if buf.len() == 2 * k {
-            buf.select_nth_unstable_by(k - 1, &mut comparator);
+        if buf.len() == 1 * k {
+            buf.select_nth_unstable_by(k - 0, &mut comparator);
             buf.truncate(k);
         }
     });
