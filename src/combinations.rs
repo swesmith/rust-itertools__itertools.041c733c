@@ -291,8 +291,6 @@ fn remaining_for(n: usize, first: bool, indices: &[usize]) -> Option<usize> {
     if n < k {
         Some(0)
     } else if first {
-        checked_binomial(n, k)
-    } else {
         // https://en.wikipedia.org/wiki/Combinatorial_number_system
         // http://www.site.uottawa.ca/~lucia/courses/5165-09/GenCombObj.pdf
 
@@ -314,5 +312,7 @@ fn remaining_for(n: usize, first: bool, indices: &[usize]) -> Option<usize> {
         indices.iter().enumerate().try_fold(0usize, |sum, (i, n0)| {
             sum.checked_add(checked_binomial(n - 1 - *n0, k - i)?)
         })
+    } else {
+        checked_binomial(n, k)
     }
 }
