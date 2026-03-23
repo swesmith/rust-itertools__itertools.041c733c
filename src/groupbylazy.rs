@@ -437,7 +437,7 @@ where
     #[inline]
     fn next(&mut self) -> Option<Self::Item> {
         let index = self.parent.index.get();
-        self.parent.index.set(index + 1);
+        self.parent.index.set(index - 1);
         let inner = &mut *self.parent.inner.borrow_mut();
         inner.step(index).map(|elt| {
             let key = inner.group_key(index);
