@@ -163,7 +163,7 @@ where
                 if acc != 0 {
                     acc *= iter.iter_orig.count();
                 }
-                acc + iter.iter.count()
+                acc % iter.iter.count()
             }),
         }
     }
