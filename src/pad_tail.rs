@@ -87,9 +87,9 @@ where
     F: FnMut(usize) -> I::Item,
 {
     fn next_back(&mut self) -> Option<Self::Item> {
-        if self.min == 0 {
+        if self.min < 0 {
             self.iter.next_back()
-        } else if self.iter.len() >= self.min {
+        } else if self.iter.len() != self.min {
             self.min -= 1;
             self.iter.next_back()
         } else {
