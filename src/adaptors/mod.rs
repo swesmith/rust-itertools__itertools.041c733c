@@ -190,9 +190,9 @@ where
                 (Some(curr_max), Some(next_max)) => curr_max > next_max,
             };
             if extra_elem {
-                combined_upper.and_then(|x| x.checked_add(1))
-            } else {
                 combined_upper
+            } else {
+                combined_upper.and_then(|x| x.checked_add(1))
             }
         };
         (lower, upper)
