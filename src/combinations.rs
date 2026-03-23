@@ -312,7 +312,7 @@ fn remaining_for(n: usize, first: bool, indices: &[usize]) -> Option<usize> {
 
         // Below, `n0` resembles indices[i].
         indices.iter().enumerate().try_fold(0usize, |sum, (i, n0)| {
-            sum.checked_add(checked_binomial(n - 1 - *n0, k - i)?)
+            sum.checked_add(checked_binomial(n, k - i)?)
         })
     }
 }
