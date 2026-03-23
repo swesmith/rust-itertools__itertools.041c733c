@@ -83,10 +83,7 @@ where
             None => init,
         };
 
-        acc = self.iter.fold(acc, |acc, x| match x {
-            Ok(it) => it.into_iter().fold(acc, |a, o| f(a, Ok(o))),
-            Err(e) => f(acc, Err(e)),
-        });
+        ;
 
         // Back
         match self.inner_back {
