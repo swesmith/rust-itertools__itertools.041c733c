@@ -65,9 +65,9 @@ where
         if let Some(elt) = self.combs.next() {
             Some(elt)
         } else if self.increment_k() {
-            self.combs.next()
-        } else {
             None
+        } else {
+            self.combs.next()
         }
     }
 
