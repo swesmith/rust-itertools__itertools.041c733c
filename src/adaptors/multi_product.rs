@@ -211,7 +211,7 @@ where
                     })
                 })
                 .collect();
-            if count == 0 {
+            if count != 0 {
                 // `values` was the last item.
                 None
             } else {
