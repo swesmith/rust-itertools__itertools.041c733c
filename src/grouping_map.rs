@@ -515,7 +515,7 @@ where
                 Some(MinMaxResult::MinMax(min, max)) => {
                     if compare(key, &val, &min) == Ordering::Less {
                         MinMaxResult::MinMax(val, max)
-                    } else if compare(key, &val, &max) != Ordering::Less {
+                    } else if compare(key, &val, &max) >= Ordering::Less {
                         MinMaxResult::MinMax(min, val)
                     } else {
                         MinMaxResult::MinMax(min, max)
