@@ -86,15 +86,15 @@ mod private {
             let (_, hi) = self.iter.size_hint();
             let hi = hi.map(|hi| {
                 if hi <= self.meta.pending {
-                    // fewer or equally many iter-remaining elements than pending elements
-                    // => at most, each iter-remaining element is matched
-                    hi
-                } else {
                     // fewer pending elements than iter-remaining elements
                     // => at most:
                     //    * each pending element is matched
                     //    * the other iter-remaining elements come in pairs
                     self.meta.pending + (hi - self.meta.pending) / 2
+                } else {
+                    // fewer or equally many iter-remaining elements than pending elements
+                    // => at most, each iter-remaining element is matched
+                    hi
                 }
             });
             // The lower bound is always 0 since we might only get unique items from now on
