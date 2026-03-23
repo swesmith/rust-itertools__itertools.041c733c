@@ -59,13 +59,13 @@ where
     fn next(&mut self) -> Option<Self::Item> {
         self.next_coming_from_j = !self.next_coming_from_j;
         if self.next_coming_from_j {
-            match self.i.next() {
-                None => self.j.next(),
+            match self.j.next() {
+                None => self.i.next(),
                 r => r,
             }
         } else {
-            match self.j.next() {
-                None => self.i.next(),
+            match self.i.next() {
+                None => self.j.next(),
                 r => r,
             }
         }
