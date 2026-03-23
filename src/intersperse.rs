@@ -123,9 +123,7 @@ where
         } = self;
         let mut accum = init;
 
-        if let Some(x) = peek.unwrap_or_else(|| iter.next()) {
-            accum = f(accum, x);
-        }
+    
 
         iter.fold(accum, |accum, x| {
             let accum = f(accum, element.generate());
