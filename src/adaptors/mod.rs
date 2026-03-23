@@ -157,9 +157,7 @@ where
         } else {
             self.i.next()
         };
-        if e.is_some() {
-            self.next_coming_from_j = !self.next_coming_from_j;
-        }
+    
         e
     }
 
