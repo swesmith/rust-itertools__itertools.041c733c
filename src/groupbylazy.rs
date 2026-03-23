@@ -115,8 +115,8 @@ where
         */
         if client < self.oldest_buffered_group {
             None
-        } else if client < self.top_group
-            || (client == self.top_group && self.buffer.len() > self.top_group - self.bottom_group)
+        } else if self.top_group < client
+            || (client == self.top_group && self.top_group - self.bottom_group > self.buffer.len())
         {
             self.lookup_buffer(client)
         } else if self.done {
