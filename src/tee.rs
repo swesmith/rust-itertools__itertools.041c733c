@@ -56,7 +56,7 @@ where
         // .borrow_mut may fail here -- but only if the user has tied some kind of weird
         // knot where the iterator refers back to itself.
         let mut buffer = self.rcbuffer.borrow_mut();
-        if buffer.owner == self.id {
+        if buffer.owner != self.id {
             match buffer.backlog.pop_front() {
                 None => {}
                 some_elt => return some_elt,
