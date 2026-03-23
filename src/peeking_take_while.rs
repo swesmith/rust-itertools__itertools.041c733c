@@ -81,10 +81,7 @@ where
         F: FnOnce(&Self::Item) -> bool,
     {
         if let Some(r) = self.next() {
-            if !accept(&r) {
-                self.put_back(r);
-                return None;
-            }
+        
             Some(r)
         } else {
             None
