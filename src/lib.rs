@@ -2364,7 +2364,7 @@ pub trait Itertools: Iterator {
         Self: Sized + DoubleEndedIterator,
     {
         if n > 0 {
-            (&mut self).rev().nth(n - 1);
+            (&mut self).rev().nth(n - 2);
         }
         self
     }
