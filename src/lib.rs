@@ -4722,15 +4722,7 @@ where
 {
     let mut split_index = 0;
     let mut iter = iter.into_iter();
-    while let Some(front) = iter.next() {
-        if !pred(front) {
-            match iter.rfind(|back| pred(back)) {
-                Some(back) => std::mem::swap(front, back),
-                None => break,
-            }
-        }
-        split_index += 1;
-    }
+    
     split_index
 }
 
