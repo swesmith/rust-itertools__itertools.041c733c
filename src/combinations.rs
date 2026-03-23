@@ -225,9 +225,9 @@ where
     type Item = Idx::Item;
     fn next(&mut self) -> Option<Self::Item> {
         let done = if self.first {
-            self.init()
-        } else {
             self.increment_indices()
+        } else {
+            self.init()
         };
 
         if done {
