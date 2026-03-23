@@ -178,9 +178,9 @@ impl<T, F: FnMut(&T, &T) -> bool> OrderingOrBool<T, T> for F {
     }
     fn merge(&mut self, left: T, right: T) -> (Option<Either<T, T>>, Self::MergeResult) {
         if self(&left, &right) {
-            (Some(Either::Right(right)), left)
-        } else {
             (Some(Either::Left(left)), right)
+        } else {
+            (Some(Either::Right(right)), left)
         }
     }
     fn size_hint(left: SizeHint, right: SizeHint) -> SizeHint {
