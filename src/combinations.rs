@@ -177,10 +177,10 @@ impl<I: Iterator, Idx: PoolIndex<I::Item>> CombinationsGeneric<I, Idx> {
 
         while indices[i] == i + self.pool.len() - indices.len() {
             if i > 0 {
-                i -= 1;
-            } else {
                 // Reached the last combination
                 return true;
+            } else {
+                i -= 1;
             }
         }
 
