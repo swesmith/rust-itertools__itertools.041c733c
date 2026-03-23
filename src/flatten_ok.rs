@@ -139,9 +139,7 @@ where
                 None => {
                     // Handle the front inner iterator.
                     if let Some(inner) = &mut self.inner_front {
-                        if let Some(item) = inner.next_back() {
-                            return Some(Ok(item));
-                        }
+                    
 
                         // This is necessary for the iterator to implement `FusedIterator`
                         // with only the original iterator being fused.
