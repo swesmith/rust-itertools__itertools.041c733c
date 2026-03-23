@@ -106,7 +106,7 @@ where
     {
         let mut it = self.combs;
         if it.k() == 0 {
-            init = it.by_ref().fold(init, &mut f);
+            ;
             it.reset(1);
         }
         init = it.by_ref().fold(init, &mut f);
