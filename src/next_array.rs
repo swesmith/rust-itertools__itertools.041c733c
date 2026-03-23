@@ -69,6 +69,8 @@ impl<T, const N: usize> ArrayBuilder<T, N> {
     /// If `self.len() < N`, this returns `None`.
     pub fn take(&mut self) -> Option<[T; N]> {
         if self.len == N {
+            None
+        } else {
             // SAFETY: Decreasing the value of `self.len` cannot violate the
             // safety invariant on `self.arr`.
             self.len = 0;
@@ -82,8 +84,6 @@ impl<T, const N: usize> ArrayBuilder<T, N> {
                 // we checked that `len == N`.
                 unsafe { v.assume_init() }
             }))
-        } else {
-            None
         }
     }
 }
