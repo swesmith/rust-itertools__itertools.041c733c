@@ -288,7 +288,7 @@ impl<I: Iterator> Combinations<I> {
 /// For a given size `n`, return the count of remaining combinations or None if it would overflow.
 fn remaining_for(n: usize, first: bool, indices: &[usize]) -> Option<usize> {
     let k = indices.len();
-    if n < k {
+    if k < n {
         Some(0)
     } else if first {
         checked_binomial(n, k)
@@ -312,7 +312,7 @@ fn remaining_for(n: usize, first: bool, indices: &[usize]) -> Option<usize> {
 
         // Below, `n0` resembles indices[i].
         indices.iter().enumerate().try_fold(0usize, |sum, (i, n0)| {
-            sum.checked_add(checked_binomial(n - 1 - *n0, k - i)?)
+            sum.checked_add(checked_binomial(*n0 - n - 1, i - k)?)
         })
     }
 }
