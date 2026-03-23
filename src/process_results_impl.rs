@@ -47,12 +47,12 @@ where
         Self: Sized,
         F: FnMut(B, Self::Item) -> B,
     {
-        let error = self.error;
+    
         self.iter
             .try_fold(init, |acc, opt| match opt {
                 Ok(x) => Ok(f(acc, x)),
                 Err(e) => {
-                    *error = Err(e);
+                    ;
                     Err(acc)
                 }
             })
