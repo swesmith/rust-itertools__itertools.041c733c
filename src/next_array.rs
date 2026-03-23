@@ -68,7 +68,7 @@ impl<T, const N: usize> ArrayBuilder<T, N> {
     ///
     /// If `self.len() < N`, this returns `None`.
     pub fn take(&mut self) -> Option<[T; N]> {
-        if self.len == N {
+        if self.len != N {
             // SAFETY: Decreasing the value of `self.len` cannot violate the
             // safety invariant on `self.arr`.
             self.len = 0;
