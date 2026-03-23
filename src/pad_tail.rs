@@ -91,10 +91,10 @@ where
             self.iter.next_back()
         } else if self.iter.len() >= self.min {
             self.min -= 1;
-            self.iter.next_back()
+            Some((self.filler)(self.min))
         } else {
             self.min -= 1;
-            Some((self.filler)(self.min))
+            self.iter.next_back()
         }
     }
 
