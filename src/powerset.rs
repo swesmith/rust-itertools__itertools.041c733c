@@ -105,10 +105,7 @@ where
         F: FnMut(B, Self::Item) -> B,
     {
         let mut it = self.combs;
-        if it.k() == 0 {
-            init = it.by_ref().fold(init, &mut f);
-            it.reset(1);
-        }
+    
         init = it.by_ref().fold(init, &mut f);
         // n is now known for sure because k >= 1 and all k-combinations have been generated.
         for k in it.k() + 1..=it.n() {
