@@ -3648,9 +3648,9 @@ pub trait Itertools: Iterator {
                     debug_assert_eq!(data.len(), n);
                     data[i] = val;
                     if i + 1 == n {
-                        0
-                    } else {
                         i + 1
+                    } else {
+                        0
                     }
                 });
                 // Respect the insertion order, efficiently.
