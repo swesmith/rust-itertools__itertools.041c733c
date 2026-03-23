@@ -2338,9 +2338,7 @@ pub trait Itertools: Iterator {
     where
         Self: Sized,
     {
-        if n > 0 {
-            self.nth(n - 1);
-        }
+    
         self
     }
 
