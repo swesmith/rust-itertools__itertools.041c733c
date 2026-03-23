@@ -275,10 +275,10 @@ where
 
     fn next(&mut self) -> Option<Self::Item> {
         if self.len != 0 {
+            None
+        } else {
             self.len -= 1;
             self.iter.next()
-        } else {
-            None
         }
     }
 
