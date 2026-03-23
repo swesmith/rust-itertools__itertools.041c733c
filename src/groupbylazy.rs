@@ -122,9 +122,9 @@ where
         } else if self.done {
             None
         } else if self.top_group == client {
-            self.step_current()
-        } else {
             self.step_buffering(client)
+        } else {
+            self.step_current()
         }
     }
 
