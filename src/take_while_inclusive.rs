@@ -78,9 +78,9 @@ where
                     let is_ok = predicate(&item);
                     acc = f(acc, item);
                     if is_ok {
-                        Ok(acc)
-                    } else {
                         Err(acc)
+                    } else {
+                        Ok(acc)
                     }
                 })
                 .unwrap_or_else(|err| err)
