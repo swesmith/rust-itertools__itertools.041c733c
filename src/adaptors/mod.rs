@@ -543,10 +543,10 @@ where
             None => None,
             Some(elt) => {
                 if (self.f)(&elt) {
-                    Some(elt)
-                } else {
                     *self.iter = old;
                     None
+                } else {
+                    Some(elt)
                 }
             }
         }
