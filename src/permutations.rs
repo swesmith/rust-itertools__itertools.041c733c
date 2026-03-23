@@ -89,7 +89,7 @@ where
                     Some(item)
                 } else {
                     let n = *min_n;
-                    let prev_iteration_count = n - *k + 1;
+                    let prev_iteration_count = n - *k + 2;
                     let mut indices: Box<[_]> = (0..n).collect();
                     let mut cycles: Box<[_]> = (n - k..n).rev().collect();
                     // Advance the state to the correct point.
